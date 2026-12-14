@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f32">
+  <title>Mini Mart Tycoon</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/game.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Mini Mart Tycoon home"><span class="brand-icon">🛒</span><span>Mini Mart <b>Tycoon</b></span></a>
+    <div class="top-stats">
+      <div class="top-stat"><small>Balance</small><strong id="money">$500.00</strong></div>
+      <div class="top-stat"><small>Store level</small><strong id="level">1</strong></div>
+      <button class="icon-button" id="settings-open" aria-label="Open settings" title="Settings">⚙️</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="store-status"><span class="status-dot"></span> STORE OPEN</div>
+      <button class="nav-button active" data-screen="dashboard">🏠 <span>Dashboard</span></button>
+      <button class="nav-button" data-screen="buy">🛍️ <span>Buy products</span></button>
+      <button class="nav-button" data-screen="sell">💵 <span>Sell products</span></button>
+      <button class="nav-button" data-screen="inventory">📦 <span>Inventory</span></button>
+      <button class="nav-button" data-screen="upgrades">🚀 <span>Upgrades</span></button>
+      <button class="nav-button" data-screen="statistics">📊 <span>Statistics</span></button>
+      <div class="sidebar-bottom">
+        <p class="muted tiny">A little shop. A big dream.</p>
+        <button class="text-button" id="save-button">💾 Save game</button>
+      </div>
+    </aside>
+
+    <section class="content">
+      <div class="mobile-heading">
+        <div><p class="eyebrow">YOUR BUSINESS</p><h1 id="screen-title">Dashboard</h1></div>
+        <button class="icon-button" id="mobile-settings" aria-label="Open settings">⚙️</button>
+      </div>
+
+      <section class="screen active" id="screen-dashboard">
+        <div class="welcome-row">
+          <div><p class="eyebrow">WELCOME BACK, STORE OWNER</p><h1>Your supermarket</h1><p class="muted">Keep your shelves stocked and your customers happy.</p></div>
+          <div class="level-card"><span>⭐ STORE LEVEL</span><strong id="dash-level">1</strong><div class="progress-track"><div id="xp-bar" class="progress-fill"></div></div><small id="xp-label">0 / 100 XP</small></div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon green">💰</span><div><small>Available money</small><strong id="dash-money">$500.00</strong></div></article>
+          <article class="stat-card"><span class="stat-icon yellow">🧾</span><div><small>Total revenue</small><strong id="dash-revenue">$0.00</strong></div></article>
+          <article class="stat-card"><span class="stat-icon purple">📈</span><div><small>Net profit</small><strong id="dash-profit">$0.00</strong></div></article>
+          <article class="stat-card"><span class="stat-icon orange">🧑‍🤝‍🧑</span><div><small>Customers served</small><strong id="dash-customers">0</strong></div></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel shop-panel">
+            <div class="panel-heading"><div><p class="eyebrow">LIVE STORE</p><h2>Shop floor</h2></div><span class="pill green-pill" id="customer-status">Waiting for customers</span></div>
+            <div class="shop-scene">
+              <div class="shop-sign">🥬 FRESH • FRIENDLY • LOCAL 🥖</div>
+              <div class="shelf-row">
+                <div class="shelf"><span>🍎</span><span>🥛</span><span>🍞</span><span>🥚</span></div>
+                <div class="shelf"><span>🧃</span><span>🍫</span><span>🥔</span><span>🧀</span></div>
+              </div>
+              <div class="customer-area" id="customer-area"><div class="customer-emoji">🧍</div><p>Your first customers will arrive soon!</p></div>
+              <div class="checkout"><span>🧺</span><b>CHECKOUT</b><span>💳</span></div>
+            </div>
+            <div class="shop-actions">
+              <button class="button primary" data-go="buy">＋ Stock shelves</button>
+              <button class="button secondary" data-go="sell">Sell products →</button>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">BUSINESS SNAPSHOT</p><h2>Store activity</h2></div><span class="panel-emoji">✨</span></div>
+            <div class="activity-list" id="activity-list"><div class="empty-state">Your store activity will appear here.</div></div>
+            <div class="capacity-box"><div class="capacity-head"><span>📦 Storage capacity</span><b id="capacity-label">0 / 30</b></div><div class="progress-track"><div class="progress-fill" id="capacity-bar"></div></div></div>
+            <div class="customer-tip"><b>💡 Store tip</b><p>Buy products at supplier prices, then set a fair selling price to earn a profit.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-buy">
+        <div class="section-intro"><div><p class="eyebrow">SUPPLIER MARKET</p><h1>Buy products</h1><p class="muted">Purchase stock to keep your shelves full.</p></div><div class="mini-balance">Your balance <b id="buy-money">$500.00</b></div></div>
+        <div class="notice">📦 You have <b id="buy-capacity">30</b> free storage spaces available.</div>
+        <div class="product-grid" id="buy-grid"></div>
+      </section>
+
+      <section class="screen" id="screen-sell">
+        <div class="section-intro"><div><p class="eyebrow">SERVE YOUR CUSTOMERS</p><h1>Sell products</h1><p class="muted">Choose a price and sell from your available stock.</p></div><div class="mini-balance">Your balance <b id="sell-money">$500.00</b></div></div>
+        <div class="product-grid" id="sell-grid"></div>
+      </section>
+
+      <section class="screen" id="screen-inventory">
+        <div class="section-intro"><div><p class="eyebrow">STOCK CONTROL</p><h1>Your inventory</h1><p class="muted">Everything currently stored in your supermarket.</p></div><div class="mini-balance">Items in stock <b id="inventory-count">0</b></div></div>
+        <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Product</th><th>Quantity</th><th>Buy cost</th><th>Selling price</th><th>Stock value</th></tr></thead><tbody id="inventory-table"></tbody></table></div></div>
+      </section>
+
+      <section class="screen" id="screen-upgrades">
+        <div class="section-intro"><div><p class="eyebrow">GROW YOUR BUSINESS</p><h1>Store upgrades</h1><p class="muted">Invest your profits to make your supermarket better.</p></div><div class="mini-balance">Your balance <b id="upgrade-money">$500.00</b></div></div>
+        <div class="upgrade-grid" id="upgrade-grid"></div>
+      </section>
+
+      <section class="screen" id="screen-statistics">
+        <div class="section-intro"><div><p class="eyebrow">KNOW YOUR NUMBERS</p><h1>Business statistics</h1><p class="muted">A quick look at how your supermarket is performing.</p></div></div>
+        <div class="stats-grid stats-grid-large">
+          <article class="stat-card"><span class="stat-icon yellow">🧾</span><div><small>Total revenue</small><strong id="stat-revenue">$0.00</strong></div></article>
+          <article class="stat-card"><span class="stat-icon red">🛒</span><div><small>Purchasing expenses</small><strong id="stat-expenses">$0.00</strong></div></article>
+          <article class="stat-card"><span class="stat-icon purple">📈</span><div><small>Net profit</small><strong id="stat-profit">$0.00</strong></div></article>
+          <article class="stat-card"><span class="stat-icon green">📦</span><div><small>Units sold</small><strong id="stat-sold">0</strong></div></article>
+          <article class="stat-card"><span class="stat-icon orange">🧑‍🤝‍🧑</span><div><small>Customers served</small><strong id="stat-customers">0</strong></div></article>
+          <article class="stat-card"><span class="stat-icon blue">🏆</span><div><small>Current level</small><strong id="stat-level">1</strong></div></article>
+        </div>
+        <div class="panel"><h2>How profit works</h2><p class="muted">Net profit = sales revenue − product purchasing expenses − upgrade expenses. Your current cash balance also includes your starting money.</p></div>
+      </section>
+    </section>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="active" data-screen="dashboard"><span>🏠</span><small>Home</small></button>
+    <button data-screen="buy"><span>🛍️</span><small>Buy</small></button>
+    <button data-screen="sell"><span>💵</span><small>Sell</small></button>
+    <button data-screen="inventory"><span>📦</span><small>Stock</small></button>
+    <button data-screen="upgrades"><span>🚀</span><small>Upgrade</small></button>
+  </nav>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <dialog id="settings-dialog" class="modal">
+    <form method="dialog" class="modal-card" id="settings-form">
+      <div class="modal-heading"><div><p class="eyebrow">PREFERENCES</p><h2>Settings</h2></div><button class="icon-button" value="cancel" aria-label="Close settings">✕</button></div>
+      <label class="setting-row"><span><b>Animations</b><small>Show interface animations</small></span><input type="checkbox" id="setting-animations" checked></label>
+      <label class="setting-row"><span><b>Sound effects</b><small>Play a small sound after successful actions</small></span><input type="checkbox" id="setting-sound"></label>
+      <div class="modal-actions"><button class="button secondary" value="cancel">Close</button><button class="button primary" id="settings-save" value="close">Save settings</button></div>
+      <hr>
+      <p class="danger-zone-title">Danger zone</p>
+      <p class="muted tiny">Resetting permanently clears this browser's saved store.</p>
+      <button type="button" class="button danger full-width" id="reset-button">Reset game</button>
+    </form>
+  </dialog>
+  <footer>Mini Mart Tycoon <span>•</span> Your little business adventure</footer>
+</body>
+</html>
